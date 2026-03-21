@@ -105,11 +105,13 @@ export default function App() {
       <section id="home" className="relative h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=2000"
+            src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=100&w=3000"
             alt="Bakery background"
-            className="w-full h-full object-cover brightness-50"
+            className="w-full h-full object-cover"
+            style={{ imageRendering: "-webkit-optimize-contrast" }}
             referrerPolicy="no-referrer"
           />
+          <div className="absolute inset-0 bg-black/20" />
         </div>
         <div className="relative z-10 text-center px-4">
           <motion.div
