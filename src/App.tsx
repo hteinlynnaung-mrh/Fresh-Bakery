@@ -4,8 +4,9 @@
  */
 
 import { motion } from "motion/react";
-import { Coffee, Croissant, Cake, MapPin, Clock, Phone, Instagram, Facebook, Menu as MenuIcon, X } from "lucide-react";
-import { useState } from "react";
+import { Coffee, Croissant, Cake, MapPin, Clock, Phone, Instagram, Facebook, Menu as MenuIcon, X, Globe } from "lucide-react";
+import { useState, useEffect } from "react";
+import { getTranslation, Language } from "./translations";
 
 const fadeIn = {
   initial: { opacity: 0, y: 20 },
@@ -14,34 +15,40 @@ const fadeIn = {
   transition: { duration: 0.8 }
 };
 
-const menuItems = {
-  coffee: [
-    { name: "Signature Latte", price: "$4.50", desc: "Smooth espresso with steamed milk and a hint of vanilla." },
-    { name: "Cold Brew", price: "$4.00", desc: "12-hour steeped coffee served over ice." },
-    { name: "Cappuccino", price: "$4.25", desc: "Classic espresso with equal parts steamed milk and foam." }
-  ],
-  bread: [
-    { name: "Artisan Sourdough", price: "$7.00", desc: "Naturally leavened with a crisp crust and airy center." },
-    { name: "Butter Croissant", price: "$3.50", desc: "Flaky, buttery layers baked to golden perfection." },
-    { name: "Olive Focaccia", price: "$5.50", desc: "Soft Italian bread topped with sea salt and kalamata olives." }
-  ],
-  desserts: [
-    { name: "Berry Tart", price: "$6.00", desc: "Shortbread crust filled with pastry cream and fresh berries." },
-    { name: "Chocolate Ganache Cake", price: "$6.50", desc: "Rich, dark chocolate cake with a silky smooth finish." },
-    { name: "Lemon Meringue", price: "$5.75", desc: "Zesty lemon curd topped with toasted fluffy meringue." }
-  ]
-};
-
 export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [lang, setLang] = useState<Language>("en");
+  const t = getTranslation(lang);
 
   const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "Menu", href: "#menu" },
-    { name: "About", href: "#about" },
-    { name: "Gallery", href: "#gallery" },
-    { name: "Contact", href: "#contact" }
+    { name: t.nav.home, href: "#home" },
+    { name: t.nav.menu, href: "#menu" },
+    { name: t.nav.about, href: "#about" },
+    { name: t.nav.gallery, href: "#gallery" },
+    { name: t.nav.contact, href: "#contact" }
   ];
+
+  const menuItems = {
+    coffee: [
+      { ...t.menu.items["Signature Latte"], price: "$4.50" },
+      { ...t.menu.items["Cold Brew"], price: "$4.00" },
+      { ...t.menu.items["Cappuccino"], price: "$4.25" }
+    ],
+    bread: [
+      { ...t.menu.items["Artisan Sourdough"], price: "$7.00" },
+      { ...t.menu.items["Butter Croissant"], price: "$3.50" },
+      { ...t.menu.items["Olive Focaccia"], price: "$5.50" }
+    ],
+    desserts: [
+      { ...t.menu.items["Berry Tart"], price: "$6.00" },
+      { ...t.menu.items["Chocolate Ganache Cake"], price: "$6.50" },
+      { ...t.menu.items["Lemon Meringue"], price: "$5.75" }
+    ]
+  };
+
+  const toggleLang = () => {
+    setLang(prev => prev === "en" ? "mm" : "en");
+  };
 
   return (
     <div className="min-h-screen selection:bg-olive/20">
@@ -51,12 +58,12 @@ export default function App() {
           <div className="flex justify-between items-center h-20">
             <div className="flex-shrink-0">
               <a href="#home" className="font-serif text-2xl font-bold text-olive tracking-tight">
-                Htein's <span className="italic font-normal">Bakery</span>
+                {t.brand.name} <span className="italic font-normal">{t.brand.suffix}</span>
               </a>
             </div>
             
             {/* Desktop Nav */}
-            <div className="hidden md:flex space-x-8">
+            <div className="hidden md:flex items-center space-x-8">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
@@ -66,10 +73,25 @@ export default function App() {
                   {link.name}
                 </a>
               ))}
+              
+              <button 
+                onClick={toggleLang}
+                className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-stone-100 text-stone-600 hover:bg-olive hover:text-white transition-all text-xs font-bold"
+              >
+                <Globe size={14} />
+                {lang === "en" ? "မြန်မာ" : "English"}
+              </button>
             </div>
 
             {/* Mobile Nav Toggle */}
-            <div className="md:hidden">
+            <div className="flex items-center gap-4 md:hidden">
+              <button 
+                onClick={toggleLang}
+                className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-stone-100 text-stone-600 text-xs font-bold"
+              >
+                <Globe size={12} />
+                {lang === "en" ? "MM" : "EN"}
+              </button>
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 className="text-stone-600 p-2"
@@ -120,17 +142,17 @@ export default function App() {
             transition={{ duration: 1 }}
           >
             <h1 className="text-5xl md:text-8xl text-white mb-6 leading-tight">
-              Freshly baked <br />
-              <span className="italic font-light">happiness</span> every day
+              {t.hero.title} <br />
+              <span className="italic font-light">{t.hero.happiness}</span> {t.hero.suffix}
             </h1>
             <p className="text-cream/90 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light tracking-wide">
-              Experience the warmth of handmade artisan breads and specialty coffee in our cozy corner.
+              {t.hero.subtitle}
             </p>
             <a
               href="#menu"
               className="inline-block bg-olive text-white px-10 py-4 rounded-full text-sm uppercase tracking-[0.2em] font-semibold hover:bg-stone-700 transition-all hover:scale-105"
             >
-              View Menu
+              {t.hero.cta}
             </a>
           </motion.div>
         </div>
@@ -140,16 +162,16 @@ export default function App() {
       <section id="about" className="py-24 px-4 bg-white">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
           <motion.div {...fadeIn}>
-            <span className="text-olive uppercase tracking-[0.3em] text-xs font-bold mb-4 block">Our Story</span>
+            <span className="text-olive uppercase tracking-[0.3em] text-xs font-bold mb-4 block">{t.about.header}</span>
             <h2 className="text-4xl md:text-5xl mb-8 leading-tight">
-              Crafting moments of <br />
-              <span className="italic">pure delight</span>
+              {t.about.title_main} <br />
+              <span className="italic">{t.about.title_highlight}</span>
             </h2>
             <p className="text-stone-600 leading-relaxed mb-6 text-lg">
-              At Htein's Bakery, we believe that the best things in life are simple: a warm loaf of bread, a perfectly brewed cup of coffee, and a cozy place to share them.
+              {t.about.p1}
             </p>
             <p className="text-stone-600 leading-relaxed text-lg">
-              Every morning, our bakers arrive before dawn to hand-knead our signature sourdough and prepare delicate pastries using only the finest organic ingredients. We partner with local roasters to bring you specialty beans that tell a story in every sip.
+              {t.about.p2}
             </p>
           </motion.div>
           <motion.div 
@@ -165,7 +187,7 @@ export default function App() {
               />
             </div>
             <div className="absolute -bottom-8 -left-8 bg-cream p-8 rounded-2xl shadow-xl hidden lg:block max-w-xs">
-              <p className="italic text-stone-700 font-serif">"The smell of fresh bread is the best perfume in the world."</p>
+              <p className="italic text-stone-700 font-serif">{t.about.quote}</p>
             </div>
           </motion.div>
         </div>
@@ -176,8 +198,8 @@ export default function App() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-20">
             <motion.div {...fadeIn}>
-              <span className="text-olive uppercase tracking-[0.3em] text-xs font-bold mb-4 block">The Menu</span>
-              <h2 className="text-4xl md:text-5xl italic">Curated Selection</h2>
+              <span className="text-olive uppercase tracking-[0.3em] text-xs font-bold mb-4 block">{t.menu.header}</span>
+              <h2 className="text-4xl md:text-5xl italic">{t.menu.title}</h2>
             </motion.div>
           </div>
 
@@ -188,7 +210,7 @@ export default function App() {
                 <div className="p-3 bg-white rounded-full text-olive shadow-sm">
                   <Coffee size={24} />
                 </div>
-                <h3 className="text-2xl italic">Coffee</h3>
+                <h3 className="text-2xl italic">{t.menu.categories.coffee}</h3>
               </div>
               <div className="space-y-8">
                 {menuItems.coffee.map((item) => (
@@ -209,7 +231,7 @@ export default function App() {
                 <div className="p-3 bg-white rounded-full text-olive shadow-sm">
                   <Croissant size={24} />
                 </div>
-                <h3 className="text-2xl italic">Bread</h3>
+                <h3 className="text-2xl italic">{t.menu.categories.bread}</h3>
               </div>
               <div className="space-y-8">
                 {menuItems.bread.map((item) => (
@@ -230,7 +252,7 @@ export default function App() {
                 <div className="p-3 bg-white rounded-full text-olive shadow-sm">
                   <Cake size={24} />
                 </div>
-                <h3 className="text-2xl italic">Desserts</h3>
+                <h3 className="text-2xl italic">{t.menu.categories.desserts}</h3>
               </div>
               <div className="space-y-8">
                 {menuItems.desserts.map((item) => (
@@ -253,8 +275,8 @@ export default function App() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <motion.div {...fadeIn}>
-              <span className="text-olive uppercase tracking-[0.3em] text-xs font-bold mb-4 block">Visuals</span>
-              <h2 className="text-4xl italic">Café Vibes</h2>
+              <span className="text-olive uppercase tracking-[0.3em] text-xs font-bold mb-4 block">{t.gallery.header}</span>
+              <h2 className="text-4xl italic">{t.gallery.title}</h2>
             </motion.div>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-8">
@@ -288,15 +310,15 @@ export default function App() {
       <section id="contact" className="py-24 px-4 bg-stone-900 text-cream">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16">
           <motion.div {...fadeIn}>
-            <h2 className="text-4xl md:text-5xl mb-12 italic">Visit Us</h2>
+            <h2 className="text-4xl md:text-5xl mb-12 italic">{t.contact.title}</h2>
             <div className="space-y-8">
               <div className="flex items-start gap-6">
                 <div className="p-3 bg-white/10 rounded-full">
                   <MapPin size={20} />
                 </div>
                 <div>
-                  <h4 className="text-sm uppercase tracking-widest font-bold mb-2 text-olive">Location</h4>
-                  <p className="text-stone-400">123 Artisan Way, Flour District<br />Crumble City, CC 54321</p>
+                  <h4 className="text-sm uppercase tracking-widest font-bold mb-2 text-olive">{t.contact.location.label}</h4>
+                  <p className="text-stone-400 whitespace-pre-line">{t.contact.location.address}</p>
                 </div>
               </div>
               <div className="flex items-start gap-6">
@@ -304,8 +326,8 @@ export default function App() {
                   <Clock size={20} />
                 </div>
                 <div>
-                  <h4 className="text-sm uppercase tracking-widest font-bold mb-2 text-olive">Hours</h4>
-                  <p className="text-stone-400">Mon - Fri: 7:00 AM - 6:00 PM<br />Sat - Sun: 8:00 AM - 4:00 PM</p>
+                  <h4 className="text-sm uppercase tracking-widest font-bold mb-2 text-olive">{t.contact.hours.label}</h4>
+                  <p className="text-stone-400">{t.contact.hours.weekdays}<br />{t.contact.hours.weekends}</p>
                 </div>
               </div>
               <div className="flex items-start gap-6">
@@ -313,8 +335,8 @@ export default function App() {
                   <Phone size={20} />
                 </div>
                 <div>
-                  <h4 className="text-sm uppercase tracking-widest font-bold mb-2 text-olive">Contact</h4>
-                  <p className="text-stone-400">(555) 123-4567<br />hello@sweetcrumbs.cafe</p>
+                  <h4 className="text-sm uppercase tracking-widest font-bold mb-2 text-olive">{t.contact.contact.label}</h4>
+                  <p className="text-stone-400">{t.contact.contact.phone}<br />{t.contact.contact.email}</p>
                 </div>
               </div>
             </div>
@@ -343,8 +365,8 @@ export default function App() {
 
       {/* Footer */}
       <footer className="py-12 px-4 bg-stone-950 text-stone-500 text-center text-sm border-t border-white/5">
-        <p>© 2026 Htein's Bakery. All rights reserved.</p>
-        <p className="mt-2 font-serif italic">Made with love and flour.</p>
+        <p>{t.footer.copyright}</p>
+        <p className="mt-2 font-serif italic">{t.footer.subtext}</p>
       </footer>
     </div>
   );
