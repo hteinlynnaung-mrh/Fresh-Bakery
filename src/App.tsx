@@ -51,7 +51,7 @@ export default function App() {
           <div className="flex justify-between items-center h-20">
             <div className="flex-shrink-0">
               <a href="#home" className="font-serif text-2xl font-bold text-olive tracking-tight">
-                Sweet Crumbs <span className="italic font-normal">Café</span>
+                Htein's <span className="italic font-normal">Bakery</span>
               </a>
             </div>
             
@@ -146,7 +146,7 @@ export default function App() {
               <span className="italic">pure delight</span>
             </h2>
             <p className="text-stone-600 leading-relaxed mb-6 text-lg">
-              At Sweet Crumbs Café, we believe that the best things in life are simple: a warm loaf of bread, a perfectly brewed cup of coffee, and a cozy place to share them.
+              At Htein's Bakery, we believe that the best things in life are simple: a warm loaf of bread, a perfectly brewed cup of coffee, and a cozy place to share them.
             </p>
             <p className="text-stone-600 leading-relaxed text-lg">
               Every morning, our bakers arrive before dawn to hand-knead our signature sourdough and prepare delicate pastries using only the finest organic ingredients. We partner with local roasters to bring you specialty beans that tell a story in every sip.
@@ -343,7 +343,7 @@ export default function App() {
 
       {/* Footer */}
       <footer className="py-12 px-4 bg-stone-950 text-stone-500 text-center text-sm border-t border-white/5">
-        <p>© 2026 Sweet Crumbs Café. All rights reserved.</p>
+        <p>© 2026 Htein's Bakery. All rights reserved.</p>
         <p className="mt-2 font-serif italic">Made with love and flour.</p>
       </footer>
     </div>
