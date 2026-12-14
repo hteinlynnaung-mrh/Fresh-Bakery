@@ -169,7 +169,7 @@ function Menu({ menu }: { menu: Translation["menu"] }) {
 function Contact({ lang }: { lang: Language }) {
   const t = translations[lang];
   const { directions } = t.contact;
-  const mapQuery = encodeURIComponent(t.contact.address.replace(/\s+/g, " "));
+  const mapQuery = encodeURIComponent(t.contact.mapDestination);
   const station = encodeURIComponent(directions.origin);
   const walkingUrl = `https://www.google.com/maps/dir/?api=1&origin=${station}&destination=${mapQuery}&travelmode=walking&hl=${lang}`;
   return (

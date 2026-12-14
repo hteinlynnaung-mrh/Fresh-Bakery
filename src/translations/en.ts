@@ -55,7 +55,8 @@ export const en = {
   },
   contact: {
     location: "Location",
-    address: "Shibuya Scramble Square, 1F\n2-24-12 Shibuya, Shibuya-ku,\nTokyo 150-0002, Japan",
+    address: "Shibuya Scramble Square, --F\nx-xx-xx Shibuya, Shibuya-ku,\nTokyo 150-xxx2, Japan",
+    mapDestination: "Shibuya Scramble Square, Tokyo, Japan",
     mapTitle: "Google Maps showing Fresh Bakery at Shibuya Scramble Square, Tokyo",
     map: "View on Google Maps",
     directions: {
@@ -65,9 +66,9 @@ export const en = {
       getDirections: "Get Directions",
       guide: "Directions by train line",
       jr: "JR lines",
-      jrRoute: "From the Central or South gate, follow signs for the East Exit, then for Shibuya Scramble Square. The bakery is on the first floor (1F).",
+      jrRoute: "From the Central or South gate, follow signs for the East Exit, then for Shibuya Scramble Square.",
       underground: "Underground passage",
-      undergroundRoute: "Follow signs for Exit B6 into Shibuya Scramble Square, then go up to the first floor (1F).",
+      undergroundRoute: "Follow signs for Exit B6 into Shibuya Scramble Square.",
     },
     hours: "Opening Hours",
     dailyHours: "Every day 8:00 AM – 8:00 PM",

@@ -57,7 +57,8 @@ export const ja: typeof en = {
   },
   contact: {
     location: "所在地",
-    address: "〒150-0002\n東京都渋谷区渋谷2-24-12\n渋谷スクランブルスクエア 1階",
+    address: "〒150-xxx2\n東京都渋谷区渋谷x-xx-xx\n渋谷スクランブルスクエア --階",
+    mapDestination: "東京都渋谷区 渋谷スクランブルスクエア",
     mapTitle: "フレッシュベーカリーの所在地を示す Google マップ（渋谷スクランブルスクエア）",
     map: "Google マップで見る",
     directions: {
@@ -67,9 +68,9 @@ export const ja: typeof en = {
       getDirections: "徒歩ルートを見る",
       guide: "路線別のアクセスを見る",
       jr: "JR線をご利用の方",
-      jrRoute: "中央改札または南改札を出て、東口方面へお進みください。当店は渋谷スクランブルスクエアの1階にあります。",
+      jrRoute: "中央改札または南改札を出て、東口方面へ進み、渋谷スクランブルスクエアの案内に従ってください。",
       underground: "地下通路をご利用の方",
-      undergroundRoute: "B6出口から直結の渋谷スクランブルスクエアに入り、1階へお上がりください。",
+      undergroundRoute: "B6出口から渋谷スクランブルスクエアに直接お入りいただけます。",
     },
     hours: "営業時間",
     dailyHours: "毎日　8:00〜20:00",
