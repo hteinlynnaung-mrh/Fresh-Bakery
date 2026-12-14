@@ -11,9 +11,8 @@ import {
 import { translations, type Language, type Translation } from "./translations";
 
 const brand = "Fresh Bakery";
-const phone = "03-0000-1234"; // Tokyo placeholder. Replace with the bakery's number before launch.
-const internationalPhone = phone.replace(/^0/, "+81 ");
-const email = "info@freshbakery.jp";
+const samplePhone = "+81 0-1234-xxxx";
+const sampleEmail = "info@xxxx.jp";
 const navSections = ["home", "menu", "about", "gallery"] as const;
 const slides = ["bakery.jpg", "coffee.webp", "tarts.webp"];
 const languageKey = "fresh-bakery-language";
@@ -169,7 +168,10 @@ function Menu({ menu }: { menu: Translation["menu"] }) {
 
 function Contact({ lang }: { lang: Language }) {
   const t = translations[lang];
+  const { directions } = t.contact;
   const mapQuery = encodeURIComponent(t.contact.address.replace(/\s+/g, " "));
+  const station = encodeURIComponent(directions.origin);
+  const walkingUrl = `https://www.google.com/maps/dir/?api=1&origin=${station}&destination=${mapQuery}&travelmode=walking&hl=${lang}`;
   return (
     <footer id="contact">
       <div className="wrap">
@@ -185,16 +187,37 @@ function Contact({ lang }: { lang: Language }) {
           </div>
           <div>
             <h3><Clock size={20} />{t.contact.hours}</h3>
-            <p>{t.contact.weekdays}<br />{t.contact.weekends}</p>
+            <p>{t.contact.dailyHours}</p>
           </div>
           <div>
             <h3><Phone size={20} />{t.contact.label}</h3>
-            <a href={`tel:${internationalPhone.replace(/[ -]/g, "")}`}>
-              {lang === "ja" ? phone : internationalPhone}
-            </a><br />
-            <a href={`mailto:${email}`}>{email}</a>
+            <p>{samplePhone}</p>
+            <p>{sampleEmail}</p>
           </div>
         </div>
+        <section className="details directions" aria-labelledby="directions-title">
+          <div>
+            <h3 id="directions-title">{directions.title}</h3>
+            <p>{directions.walkingTime}</p>
+            <a className="button walking-route" href={walkingUrl} target="_blank" rel="noreferrer">
+              {directions.getDirections} <ArrowUpRight size={17} />
+            </a>
+            <a className="access-guide" target="_blank" rel="noreferrer"
+              href={lang === "ja"
+                ? "https://www.shibuya-scramble-square.com/access/"
+                : "https://www.shibuya-scramble-square.com/en/index.html"}>
+              {directions.guide} <ArrowUpRight size={15} />
+            </a>
+          </div>
+          <div>
+            <h4>{directions.jr}</h4>
+            <p>{directions.jrRoute}</p>
+          </div>
+          <div>
+            <h4>{directions.underground}</h4>
+            <p>{directions.undergroundRoute}</p>
+          </div>
+        </section>
         <iframe
           className="location-map"
           title={t.contact.mapTitle}
@@ -203,6 +226,9 @@ function Contact({ lang }: { lang: Language }) {
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
         />
+        <p className="sample-notice">
+          {t.footer.notice} <span>{t.footer.disclaimer}</span>
+        </p>
         <div className="copyright">
           <span>© 2026 {brand}. {t.footer.copyright}</span>
           <a href="#home">{t.footer.top}<ArrowUp size={16} /></a>

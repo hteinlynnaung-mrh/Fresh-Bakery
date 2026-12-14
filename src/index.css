@@ -132,8 +132,8 @@ h1 {
 h1 em { color: var(--gold); font-weight: 430; }
 .intro p { max-width: 445px; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.6; color: #fff6eb; text-wrap: pretty; }
 .hero-links { display: flex; gap: 16px; margin-top: 32px; }
-.explore { background: var(--gold); color: #321d11; gap: 18px; }
-.explore:hover { background: #ffe0b5; }
+.explore, .walking-route { background: var(--gold); color: #321d11; gap: 18px; }
+.explore:hover, .walking-route:hover { background: #ffe0b5; }
 .story { min-width: 140px; border: 1px solid #fff7eabd; }
 .story:hover, .slider button:hover { background: var(--paper); color: var(--ink); }
 .slider { position: absolute; bottom: 34px; right: 0; display: flex; align-items: center; gap: 10px; }
@@ -195,19 +195,30 @@ article p, .about-inner p { color: var(--muted); line-height: 1.65; text-wrap: p
 .gallery-grid img { aspect-ratio: .82; border-radius: 14px; }
 footer { background: #2f1b12; color: var(--paper); padding-top: 64px; }
 .details { margin: 40px 0 32px; line-height: 1.8; color: #eee2d5; }
-.details h3, .copyright a, .map { display: inline-flex; gap: 10px; align-items: center; }
+.details h3, .copyright a, .map, .access-guide { display: inline-flex; gap: 10px; align-items: center; }
 .details h3 { display: flex; color: var(--gold); font: inherit; font-weight: 600; font-size: 18px; margin-bottom: 10px; }
 .details p { white-space: pre-line; }
-.map { font-size: 14px; margin-top: 10px; gap: 4px; text-decoration: underline; text-underline-offset: 4px; }
+.map, .access-guide { font-size: 14px; gap: 4px; text-decoration: underline; text-underline-offset: 4px; }
+.map { margin-top: 10px; }
+.directions { border-top: 1px solid #ffffff30; padding-top: 28px; }
+.walking-route { display: flex; width: fit-content; margin: 16px 0 10px; min-height: 44px; padding-inline: 20px; font-size: 14px; }
+.directions h4 { color: var(--paper); margin: 0 0 6px; font-weight: 600; }
 .location-map {
   display: block;
   width: 100%;
   height: clamp(300px, 28vw, 400px);
   border: 0;
   border-radius: 16px;
-  margin-bottom: 36px;
 }
-footer a:hover { color: var(--gold); }
+.sample-notice {
+  padding: 20px 0;
+  color: #eee2d5;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
+.sample-notice span { display: inline-block; }
+footer a:not(.button):hover { color: var(--gold); }
 .copyright { padding: 26px 0; border-top: 1px solid #ffffff30; font-size: 14px; color: #decdbf; }
 .copyright a { flex-shrink: 0; }
 
