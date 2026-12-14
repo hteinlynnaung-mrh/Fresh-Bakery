@@ -1,14 +1,6 @@
 import { en } from "./en";
-import { mm } from "./mm";
+import { ja } from "./ja";
 
-export const translations = {
-  en,
-  mm,
-};
-
+export const translations = { en, ja };
 export type Language = keyof typeof translations;
-export type TranslationKeys = typeof en;
-
-export const getTranslation = (lang: Language): TranslationKeys => {
-  return translations[lang] || translations.en;
-};
+export type Translation = typeof en;
